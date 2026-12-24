@@ -3,7 +3,7 @@ name = "mathcheck-rl"
 description = "Answer-key-free bounded integer-math RL environment with Lean-checked rewards"
 readme = "README.md"
 tags = ["single-turn", "math", "lean", "verifiable-rewards", "answer-key-free"]
-version = "0.1.2"
+version = "0.1.3"
 requires-python = ">=3.11,<3.14"
 license = { file = "LICENSE" }
 authors = [{ name = "Stanley Ngugi" }]
@@ -11,7 +11,7 @@ dependencies = [
     "verifiers==0.3.0",
     "datasets>=3,<5",
     "lean-kernel-verifier @ git+https://github.com/stanleyngugi/mathcheck-engine.git@fa2f04ce4a1d114f08444944dbf0898515611980",
-    "native-verify @ git+https://github.com/stanleyngugi/mathcheck-rl.git@d7158c411f0e00122f86bbd56949839b86284923",
+    "native-verify @ git+https://github.com/stanleyngugi/mathcheck-rl.git@384177bd521a1f2246e352ad675c87151ecec660",
 ]
 
 [build-system]
