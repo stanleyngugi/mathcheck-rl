@@ -20,7 +20,8 @@ the prompt says so).
   Qwen3.5 9B comes from the prompt (its median reply went from 14 to about 970 tokens).
 - 51 of Qwen3 30B's remaining rejections are correct answers with no code fence.
 - `analyse.py` recomputes every answer in Python. It found no disagreement with Lean's
-  accepted or mathematically rejected verdicts in either run.
+  accepted or mathematically rejected verdicts in either run. The raw traces it reads
+  aren't committed here.
 - Verifiers 0.3.0's `null` harness fails with current `openai` releases. It was run with
   `openai<3`.
 
