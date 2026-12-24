@@ -1,0 +1,6 @@
+q9 qwen/qwen3.5-9b n 160 {'invalid_input': 15, 'checked_success': 29, 'mathematical_rejection': 116} | rewarded 29 | right ignoring format 36 | right but unrewarded {'no fence': 3, 'extra text': 4} | Lean/Python disagreements 0 | $0.0027
+    {'count': '11 rewarded, 15 right of 40', 'sum': '0 rewarded, 3 right of 40', 'minimum': '14 rewarded, 14 right of 40', 'count_pairs': '4 rewarded, 4 right of 40'} errors 0
+g26 google/gemma-4-26b-a4b-it n 160 {'invalid_input': 160} | rewarded 0 | right ignoring format 159 | right but unrewarded {'extra text': 159} | Lean/Python disagreements 0 | $0.0444
+    {'count': '0 rewarded, 40 right of 40', 'sum': '0 rewarded, 40 right of 40', 'minimum': '0 rewarded, 40 right of 40', 'count_pairs': '0 rewarded, 39 right of 40'} errors 0
+q30 qwen/qwen3-30b-a3b-instruct-2507 n 160 {'invalid_input': 129, 'mathematical_rejection': 31} | rewarded 0 | right ignoring format 42 | right but unrewarded {'no fence': 42} | Lean/Python disagreements 0 | $0.0041
+    {'count': '0 rewarded, 18 right of 40', 'sum': '0 rewarded, 0 right of 40', 'minimum': '0 rewarded, 24 right of 40', 'count_pairs': '0 rewarded, 0 right of 40'} errors 0

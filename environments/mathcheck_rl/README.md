@@ -45,7 +45,9 @@ minimum generator creates satisfiable instances.
 
 Pair tasks require the complete bounded relation and its cardinality in the
 schema shown by that task. Pairs must be sorted lexicographically with no
-duplicates. Extra prose, replacement specifications, malformed JSON,
+duplicates. A reply may show working first but must
+end with exactly one `json` block. Text after the block, a second `json` block,
+replacement specifications, malformed JSON,
 incomplete relations and out-of-bounds pairs are rejected.
 
 ## Reward and metrics

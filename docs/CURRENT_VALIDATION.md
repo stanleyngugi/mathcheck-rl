@@ -1,3 +1,18 @@
+# Submission format change, core 0.2.3 and Hub 0.1.3, 2026-12-23
+
+Hub 0.1.2 rejected any text around the JSON object, but the prompt didn't say so, and
+models that show their working got no reward for correct answers. A reply may now show
+working first and has to end with exactly one `json` block, and the prompt says this. Text
+after the block or a second `json` block is still rejected.
+
+The source suite passes with isolated Lean 4.23.0 on Linux (188 passed, the optional PyTorch
+module skipped). The change was made before the M5 pilot started, and the task specifications
+and their digests are unchanged. Results with three models are in
+[`evidence/model-eval-20261223`](evidence/model-eval-20261223/README.md).
+The records below describe earlier versions.
+
+---
+
 # Local closeout handoff — 2026-10-04
 
 The later Engine

@@ -27,7 +27,8 @@ from .types import Verdict
 Specification = ProblemSpec | PairCountSpec
 SCALAR_FAMILIES = ("bounded_count", "bounded_sum", "bounded_minimum")
 SPECIFICATION_FAMILIES = (*SCALAR_FAMILIES, "bounded_pair_count")
-_JSON_FENCE_RE = re.compile(r"\s*```json\s*\n(?P<body>.*?)```\s*", re.DOTALL)
+_JSON_FENCE = "```json"
+_FINAL_JSON_FENCE_RE = re.compile(r"```json\s*\n(?P<body>.*?)```\s*\Z", re.DOTALL)
 
 
 def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -64,7 +65,8 @@ def _submission_instructions(pair: bool) -> str:
         "The candidate is checked by computation against the full stated bounded specification."
     )
     return (
-        f" Submit exactly one fenced JSON object of the form `{shape}`. {suffix} "
+        f" You may show your working first. End your reply with exactly one ```json code "
+        f"block containing an object of the form `{shape}`, with no text after it. {suffix} "
         "Do not include or alter the checker specification."
     )
 
@@ -207,9 +209,11 @@ def parse_specification_submission(
 ) -> int | PairCertificate:
     if not isinstance(response_text, str) or len(response_text) > 100_000:
         raise ValueError("submission must be a string of at most 100000 characters")
-    match = _JSON_FENCE_RE.fullmatch(response_text)
-    if match is None:
-        raise ValueError("submit exactly one fenced json object and no other text")
+    # Working before the answer is allowed. A second json block is not, so a reply
+    # cannot offer several candidates.
+    match = _FINAL_JSON_FENCE_RE.search(response_text)
+    if match is None or response_text.count(_JSON_FENCE) != 1:
+        raise ValueError("reply must end with exactly one fenced json object")
     try:
         payload = json.loads(
             match.group("body"), object_pairs_hook=_unique_json_object

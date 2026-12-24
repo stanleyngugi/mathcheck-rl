@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "native-verify"
-version = "0.2.2"
+version = "0.2.3"
 description = "MathCheck RL: answer-key-free bounded-math tasks with Lean-checked rewards"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"

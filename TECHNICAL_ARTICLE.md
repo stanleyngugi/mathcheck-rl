@@ -196,8 +196,8 @@ the Engine and by directly constructed tasks, including the small dataset
 demonstration.
 
 The model controls only its answer data. It cannot replace the predicate,
-change the bounds or submit a convenient theorem. Parsing requires exactly
-one JSON fence with no surrounding commentary. Duplicate keys, extra fields,
+change the bounds or submit a convenient theorem. The reply may show working
+first but must end with exactly one JSON fence. Duplicate keys, extra fields,
 booleans used as integers, malformed pairs and oversized inputs fail before
 native checking.
 

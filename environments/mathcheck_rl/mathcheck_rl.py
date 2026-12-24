@@ -18,7 +18,7 @@ from native_verify.specification_tasks import (
 )
 
 SYSTEM_PROMPT = (
-    "Solve the bounded mathematical task. Submit only the requested fenced JSON "
+    "Solve the bounded mathematical task. End with the requested fenced JSON "
     "candidate or complete certificate. The environment owns and freezes the "
     "specification; do not emit a replacement specification or a Lean proof."
 )

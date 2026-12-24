@@ -43,7 +43,9 @@ def test_indented_declaration_bypasses_fail_closed(declaration):
     _fenced_body('{"answer": 3, "answer": 4}'),
     _fenced_body('{"answer": 3} trailing'),
     _fenced_body('{"answer": 3.0}'),
-    "prefix\n" + _fenced_body('{"answer": 3}'),
+    _fenced_body('{"answer": 3}') + "\nsuffix",
+    _fenced_body('{"answer": 4}') + "\nNo, wait.\n" + _fenced_body('{"answer": 3}'),
+    "```json\n{\"answer\": 4}\n" + _fenced_body('{"answer": 3}'),
     _fenced_body('{"answer": 3}') + "\n" + _fenced_body('{"answer": 3}'),
     _fenced_body('{"answer": 3}') + (" " * 100_001),
 ])
@@ -51,6 +53,25 @@ def test_scalar_submission_ambiguities_are_rejected(submission):
     specification = ProblemSpec("count", "x%3 == 0", 1, 10)
     with pytest.raises(ValueError):
         parse_specification_submission(submission, specification)
+
+
+@pytest.mark.parametrize("working", [
+    "The multiples of 3 are 3, 6 and 9, so there are three.\n\n",
+    "```python\nprint(len([3, 6, 9]))\n```\n",
+    "The set is {3, 6, 9}, so the answer is 3. ",
+])
+def test_working_before_the_final_json_block_is_accepted(working):
+    specification = ProblemSpec("count", "x%3 == 0", 1, 10)
+    assert parse_specification_submission(
+        working + _fenced_body('{"answer": 3}'), specification
+    ) == 3
+
+
+def test_prompt_states_the_submission_rule():
+    for task in generate_specification_tasks(per_family=1, seed=0):
+        assert "You may show your working first." in task.prompt
+        assert "exactly one ```json code block" in task.prompt
+        assert "no text after it" in task.prompt
 
 
 @pytest.mark.parametrize("payload", [
