@@ -440,7 +440,8 @@ and artifact hashes.
 and [RL core/sequence 0.2.2](https://github.com/stanleyngugi/mathcheck-rl/releases/tag/v0.2.2)
 are published on GitHub. The public
 [Prime Hub environment](https://app.primeintellect.ai/dashboard/environments/stanley-ngugi/mathcheck-rl)
-is version **0.1.2**. Prime rebuilt its wheel, so its archive hash differs from
+is now version **0.1.3**, which only changes the answer format and its prompt
+([record](docs/CURRENT_VALIDATION.md)). The checks below were made on **0.1.2**. Prime rebuilt its wheel, so its archive hash differs from
 the locally validated wheel; the packaged environment code matches after
 normalizing line endings, and its Engine/core dependency pins are unchanged.
 A fresh Linux consumer installed the actual Prime wheel, passed `pip check`,

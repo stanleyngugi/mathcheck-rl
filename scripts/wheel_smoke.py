@@ -19,9 +19,9 @@ from native_verify.specification_tasks import specification_to_dict
 
 EXPECTED_VERSIONS = {
     "lean-kernel-verifier": "0.3.3",
-    "native-verify": "0.2.2",
+    "native-verify": "0.2.3",
     "native-verify-seq": "0.2.2",
-    "mathcheck-rl": "0.1.2",
+    "mathcheck-rl": "0.1.3",
     "verifiers": "0.3.0",
     "datasets": "4.8.5",
 }

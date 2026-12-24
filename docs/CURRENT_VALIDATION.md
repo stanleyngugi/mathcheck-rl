@@ -9,6 +9,11 @@ The source suite passes with isolated Lean 4.23.0 on Linux (188 passed, the opti
 module skipped). The change was made before the M5 pilot started, and the task specifications
 and their digests are unchanged. Results with three models are in
 [`evidence/model-eval-20261223`](evidence/model-eval-20261223/README.md).
+Hub 0.1.3 was installed from the Hub into a clean Linux environment, passed `pip check` and
+gave the expected verdicts with isolated Lean. The core commit it pins (`384177b`) installs as
+0.2.3 but still prints `native_verify.__version__` as 0.2.2. The label was corrected in the
+next commits and the grading code is the same.
+
 The records below describe earlier versions.
 
 ---

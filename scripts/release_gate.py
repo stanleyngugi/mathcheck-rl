@@ -15,9 +15,9 @@ import venv
 
 EXPECTED_WHEELS = {
     "lean_kernel_verifier-0.3.3-py3-none-any.whl",
-    "native_verify-0.2.2-py3-none-any.whl",
+    "native_verify-0.2.3-py3-none-any.whl",
     "native_verify_seq-0.2.2-py3-none-any.whl",
-    "mathcheck_rl-0.1.2-py3-none-any.whl",
+    "mathcheck_rl-0.1.3-py3-none-any.whl",
 }
 LOCKED_RELEASE_TOOLS = {
     "build": "1.6.0",

@@ -172,9 +172,10 @@ make training mandatory. Broader contracts and automatic formalization are
 future projects outside this audit.
 
 Distribution commands and historical evidence live in
-[REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). Candidate versions are Engine
-0.3.3, RL core/sequence 0.2.2 and Hub 0.1.2. Public releases remain unchanged
-until the native gate passes. The **Native release candidate gate** workflow
+[REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md). Current versions are Engine
+0.3.3, RL core 0.2.3, sequence 0.2.2 and Hub 0.1.3. The full native gate was last run on
+core 0.2.2 and Hub 0.1.2; the later change to the answer format was checked with the test
+suite and isolated Lean ([record](docs/CURRENT_VALIDATION.md)). The **Native release candidate gate** workflow
 runs manually or when the Hub's dependency metadata or the gate workflow
 changes on `main`. It checks the immutable Engine dependency and runs the finite checking and packaging
 gates without policy training or automatic publication.
